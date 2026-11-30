@@ -5,7 +5,7 @@
 services:
   vllm:
     image: vllm/vllm-openai-cpu:latest
-    container_name: zerodaycloud-vllm
+    container_name: vllm
     ports:
       - "8000:8000"
     environment:
