@@ -1,0 +1,30 @@
+# vLLM 0.34 CPU target for the MOV tenc/senc media RCE.
+# The exploit only needs the image + a video-capable model + a reachable API port.
+# The extras (max-model-len, enforce-eager, limit-mm-per-prompt) are CPU-startup QOL
+# and do not affect the media worker pool or the exploit path.
+services:
+  vllm:
+    image: vllm/vllm-openai-cpu:latest
+    container_name: zerodaycloud-vllm
+    ports:
+      - "8000:8000"
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+      HUGGING_FACE_HUB_TOKEN: ${HUGGING_FACE_HUB_TOKEN:-}
+      VLLM_CPU_KVCACHE_SPACE: ${VLLM_CPU_KVCACHE_SPACE:-1}
+      VLLM_CPU_OMP_THREADS_BIND: ${VLLM_CPU_OMP_THREADS_BIND:-nobind}
+    command:
+      - Qwen/Qwen2.5-VL-3B-Instruct
+      - --dtype
+      - float32
+      - --max-model-len
+      - "2048"
+      - --enforce-eager
+      - --limit-mm-per-prompt
+      - '{"video":{"count":1,"num_frames":2,"width":64,"height":64}}'
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    shm_size: 4gb
+    restart: unless-stopped
