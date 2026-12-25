@@ -1,10 +1,10 @@
-# vLLM 0.34 CPU target for the MOV tenc/senc media RCE.
+# vLLM 0.35 CPU target (CPython 3.14.10) for the MOV tenc/senc media RCE.
 # The exploit only needs the image + a video-capable model + a reachable API port.
 # The extras (max-model-len, enforce-eager, limit-mm-per-prompt) are CPU-startup QOL
 # and do not affect the media worker pool or the exploit path.
 services:
   vllm:
-    image: vllm/vllm-openai-cpu:latest
+    image: vllm/vllm-openai-cpu:v0.35.0
     container_name: vllm
     ports:
       - "8000:8000"
@@ -28,3 +28,5 @@ services:
       - "8000"
     shm_size: 4gb
     restart: unless-stopped
+# CPU startup note: float32 needs ~30 GB RAM for the 3B model; use --dtype bfloat16
+# on a 32 GB box (dtype does not affect the media loader / exploit path).

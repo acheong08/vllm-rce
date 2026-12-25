@@ -9,6 +9,7 @@ then the process aborts (the connection may be dropped - that is expected).
 """
 import base64
 import http.client
+import os
 import json
 import sys
 
@@ -31,7 +32,7 @@ body = json.dumps({
 }).encode()
 
 print("POST %d bytes to http://%s:%d/v1/chat/completions" % (len(body), target, port))
-c = http.client.HTTPConnection(target, port, timeout=120)
+c = http.client.HTTPConnection(target, port, timeout=int(os.environ.get("SEND_TIMEOUT", "120")))
 try:
     c.request("POST", "/v1/chat/completions", body=body,
               headers={"Content-Type": "application/json"})
