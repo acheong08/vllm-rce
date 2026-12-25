@@ -1,4 +1,8 @@
-# vLLM MOV tenc/senc media RCE - Minimal reproduction
+# RCE on vLLM via ffmpeg
+
+This vulnerability is patched in upstream ffmpeg, but dependencies have yet to update because no CVE was issued. I complained about this in a blog post: [The Dangers of Private Vulnerability Disclosures Without CVEs](https://duti.dev/blog/2026/where-my-cves/).
+
+---
 
 Target: `vllm/vllm-openai-cpu:v0.35.0` (vLLM 0.35.0, amd64; FFmpeg 9.0.2 via the
 OpenCV 5.1.0.95 wheel; static non-PIE CPython 3.14.10).
