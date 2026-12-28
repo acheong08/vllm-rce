@@ -1,10 +1,10 @@
-# vLLM 0.35 CPU target (CPython 3.14.10) for the MOV tenc/senc media RCE.
+# vLLM 0.36 CPU target (CPython 3.14.11) for the MOV tenc/senc media RCE.
 # The exploit only needs the image + a video-capable model + a reachable API port.
 # The extras (max-model-len, enforce-eager, limit-mm-per-prompt) are CPU-startup QOL
 # and do not affect the media worker pool or the exploit path.
 services:
   vllm:
-    image: vllm/vllm-openai-cpu:v0.35.0
+    image: vllm/vllm-openai-cpu:v0.36.0
     container_name: vllm
     ports:
       - "8000:8000"
